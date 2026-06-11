@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f0f2f5;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 32px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    p.sub {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #4a90e2;
+    }
+
+    .error-msg {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-login {
+      flex: 1;
+      padding: 12px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      padding: 12px 20px;
+      background: #f0f0f0;
+      color: #555;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .banner {
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .banner.success { background: #e6f4ea; color: #2d6a4f; }
+    .banner.error   { background: #fdecea; color: #c0392b; }
+
+    .hint {
+      text-align: center;
+      font-size: 12px;
+      color: #bbb;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Sign In</h2>
+  <p class="sub">Enter your credentials to continue.</p>
+
+  <div id="banner" class="banner"></div>
+
+  <div class="field">
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="Enter username">
+    <div class="error-msg" id="usernameErr">Username is required.</div>
+  </div>
+
+  <div class="field">
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter password">
+    <div class="error-msg" id="passwordErr">Password is required.</div>
+  </div>
+
+  <div class="buttons">
+    <button class="btn-login" onclick="login()">Login</button>
+    <button class="btn-reset" onclick="resetForm()">Reset</button>
+  </div>
+
+
+</div>
+
+<script>
+  // Simple user database
+  var users = [
+    { username: 'student', password: 'csc426' }
+  ];
+
+  function login() {
+    var username = document.getElementById('username').value.trim();
+    var password = document.getElementById('password').value;
+    var valid = true;
+
+    // Hide previous messages
+    document.getElementById('usernameErr').style.display = 'none';
+    document.getElementById('passwordErr').style.display = 'none';
+    document.getElementById('banner').style.display = 'none';
+
+    // Validate inputs
+    if (username === '') {
+      document.getElementById('usernameErr').style.display = 'block';
+      valid = false;
+    }
+    if (password === '') {
+      document.getElementById('passwordErr').style.display = 'block';
+      valid = false;
+    }
+    if (!valid) return;
+
+    // Check credentials
+    var found = false;
+    for (var i = 0; i < users.length; i++) {
+      if (users[i].username === username && users[i].password === password) {
+        found = true;
+        break;
+      }
+    }
+
+    var banner = document.getElementById('banner');
+    if (found) {
+      banner.className = 'banner success';
+      banner.textContent = 'Login successful! Welcome, ' + username + '.';
+    } else {
+      banner.className = 'banner error';
+      banner.textContent = 'Incorrect username or password. Try again.';
+    }
+    banner.style.display = 'block';
+  }
+
+  function resetForm() {
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('usernameErr').style.display = 'none';
+    document.getElementById('passwordErr').style.display = 'none';
+    document.getElementById('banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
